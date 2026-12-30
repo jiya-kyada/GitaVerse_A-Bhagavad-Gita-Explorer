@@ -1,101 +1,191 @@
-# Bhagavad Gita — Read, Listen & Learn
+# GitaVerse: A ReactJS Web Application for Exploring the Bhagavad Gita Using REST API
 
-A React clone of [bhagavadgita.io](https://bhagavadgita.io) — read all 18 chapters and 700 verses of the Bhagavad Gita with translations, commentary, quotes, and a Gita-themed chatbot, built on top of the [Bhagavad Gita API](https://rapidapi.com/bhagavad-gita-bhagavad-gita-default/api/bhagavad-gita3).
+A responsive React web app inspired by [bhagavadgita.com](https://bhagavadgita.com/), built to read all **18 chapters and 700 verses** of the Bhagavad Gita in **English and Hindi** with Sanskrit text, transliteration, commentaries, voice narration, quotes, an interactive **GitaGPT** companion, and fully internal React pages for every link.
 
-![Made with React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-7-CA4245?logo=reactrouter&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Preview
-
-| Home | Chapters | Chapter reading |
-| --- | --- | --- |
-| Warm hero banner, verse of the day, chapter previews | Responsive chapter card grid with search | Sticky reading navbar with verse list, search & jump-to-verse |
-
-> Run `npm run dev` and open `http://localhost:5173` to see it live.
+---
 
 ## Features
 
-- **Home page** — hero section, a real (daily-rotating) verse of the day, a newsletter signup form, and a preview of chapters
-- **Chapters** (`/chapters`) — all 18 chapters with summaries and verse counts, laid out in a responsive card grid, with a working search box
-- **Chapter detail** (`/chapter/:id`) — full verse list for a chapter, sortable, with a "Go to Verse" jump box
-- **Verse detail** (`/chapter/:id/verse/:id`) — Sanskrit text, transliteration, translation, commentary, Previous/Next verse navigation, and a Play Audio button (browser text-to-speech)
-- **Quotes** (`/Quotes`) — a carousel of correctly-cited Krishna quotes with clickable pagination and arrow-key navigation
-- **GitaAI** (`/GitaAi`) — a working chatbot that replies with real, relevant Gita verses based on keywords in your message (anger, fear, purpose, karma, attachment, peace, the mind, love, hard times)
-- **About** (`/AboutGita`) and **Donate** (`/Donate`) — static info pages
-- **Dark mode** and **English/Hindi language toggle**, both shared across every page via React Context and persisted in `localStorage`
+- **Home Page (`/`)**
+  - Full-bleed hero banner with gradient fade into the active theme background, **Read now →** and **Learn more** CTAs, and smooth scroll cue.
+  - **Shloka of the Day** floating card fetched live from the API (rotates daily and updates with the EN/HI toggle), with **Explore Daily Verse →**.
+  - **Chapters** 2-column desktop preview grid with summaries and verse counts.
+  - **Popular Verses** responsive, scrollbar-free grid featuring verse references and theme pill badges (*Karma Yog*, *Avatar Vani*, *Moksha*, etc.).
+  - **Shloka of the Day Newsletter** 2-column split card with icon-prefixed inputs, validation, `localStorage` persistence, Krishna artwork, and a frosted **BG 6.35** quote overlay.
+  - **Frequently Asked Questions** accordion with spaced rounded cards and animated terracotta `+` icons.
 
-## Design
+- **Chapters & Verse Reading**
+  - **All 18 Chapters (`/chapters`)** — full responsive grid with live search.
+  - **Chapter Detail (`/chapter/:chapterId`)** — chapter header, summary, verse count, **Go to Verse #** jump form, verse text search (respects EN/HI), Asc/Desc sort, and progressive verse loading.
+  - **Verse Detail (`/chapter/:chapterId/verse/:verseId`)** — Sanskrit shloka, transliteration, translation, commentary, Previous/Next verse navigation, and **Play Audio** with proper **Hindi (`hi-IN`) & English** voice selection, sentence chunking, Devanagari fallback detection, and missing-voice notice.
 
-The UI is styled to match the real bhagavadgita.io: a warm off-white background, saffron/orange accents, a clean sticky white navbar, and soft-shadow rounded chapter cards. All page layout uses responsive CSS (max-width containers, CSS Grid, `clamp()`-based spacing) instead of fixed viewport-width or pixel-margin values, so nothing overlaps at different screen sizes — the chapter card grid in particular reflows from 3 columns down to 1 as the viewport narrows. Shared layout primitives live in `src/styles.css` (`.gita-container`, `.gita-hero`, `.chapter-grid`, `.chapter-card`, `.gita-navbar`, `.gita-chapter-nav`, etc.) so every page pulls from the same design system.
+- **GitaGPT AI Companion (`/GitaAi`)**
+  - Full-viewport 2-column chat workspace matching the serene GitaGPT layout (collapsible/hidden sidebar on small screens, sticky bottom composer that never jumps after sending, **`← Home`** header button, and **`+ New Chat`**).
+  - **Persistent Recent Chats** stored in `localStorage` — click any saved conversation to restore the full message thread, or hover to delete individual chats.
+  - **30+ English & Hindi Topics** (karma, dharma, anger, fear, anxiety, stress, grief, failure/exams, relationships, ego, jealousy, forgiveness, discipline, moksha, greetings, etc.) with word-boundary scoring and clickable verse citations.
+  - **Live Chapter & Verse Lookup** — ask for references like `2.47`, `BG 18:66`, or `chapter 6` to fetch real translations/summaries via the API (with automatic fallback to the local wisdom engine if offline).
+  - **Bilingual Prompt Chips** (*"What is karma yoga?"*, *"How to find inner peace?"*, *"कर्म योग क्या है?"*, *"मन की शांति कैसे पाएं?"*).
 
-## Tech stack
+- **Additional Internal Pages (Zero External Navigation)**
+  - **Quotes (`/Quotes`)** — Lord Krishna quote carousel with dots, buttons, and keyboard arrow navigation.
+  - **About Gita (`/AboutGita`)** — overview and context of the Bhagavad Gita.
+  - **Donate (`/Donate`)** — mission summary and UPI QR donation card.
+  - **Mobile App (`/app`)** — web-app feature showcase and Add to Home Screen guide.
+  - **Acknowledgements (`/acknowledgements`)** — credits to classical commentators, scholars, and open-source tools.
+  - **API Docs (`/api`)** — interactive endpoint reference with live **Try Endpoint** buttons powered by `src/api.js`.
+  - **Privacy (`/privacy`)** & **Terms (`/terms`)** — clear policies matching the client-side architecture.
+  - **Contact Us (`/contact`)** — validated message form saved locally to `localStorage`.
 
-- [React 19](https://react.dev/) + [React Router 7](https://reactrouter.com/)
-- [Vite 7](https://vite.dev/) as the build tool/dev server
-- [Bootstrap 5](https://getbootstrap.com/) (loaded via CDN) for grid/utility classes, layered with a custom design system in `src/styles.css`
-- [Bhagavad Gita API](https://rapidapi.com/bhagavad-gita-bhagavad-gita-default/api/bhagavad-gita3) (RapidAPI) for chapter, verse, translation, and commentary data
-- Browser [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) for "Play Audio"
-- No backend — everything runs client-side
+- **Prakash (Light) & Nisha (Dark) Themes + EN/HI Toggle**
+  - Shared via React Context ([`src/AppContext.jsx`](src/AppContext.jsx)) and persisted in `localStorage`.
+  - **Prakash (Light):** warm ivory canvas (`#FAF8F3`), white cards (`#FFFFFF`), warm charcoal text (`#3D3929`), terracotta accent (`#C86442`).
+  - **Nisha (Dark):** warm charcoal canvas & cards (`#262624`), hairline borders (`#3E3E39`), warm stone text (`#C2BFB5`), coral-terracotta accent (`#D86F4D`).
+  - Typography powered by **Crimson Pro** (serif headings, verses, summaries, FAQ) and **Inter** (UI, navigation, buttons, inputs, chips).
 
-## Getting started
+---
+
+## Tech Stack
+
+- **Frontend:** [React 19](https://react.dev/), [React Router 7](https://reactrouter.com/)
+- **Build Tool:** [Vite 7](https://vite.dev/)
+- **Styling:** Custom CSS design system (`src/index.css` & `src/styles.css`) + [Bootstrap 5](https://getbootstrap.com/) (CDN)
+- **Fonts:** Google Fonts (`Crimson Pro`, `Inter`)
+- **Data API:** [Bhagavad Gita API](https://rapidapi.com/bhagavad-gita-bhagavad-gita-default/api/bhagavad-gita3) via RapidAPI
+- **Audio:** Browser [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) (`window.speechSynthesis`)
+- **Persistence:** Browser `localStorage` (no backend server required)
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
-git clone <this-repo>
-cd myproject
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-Create a `.env` file in the project root (see `.env.example`) with your own RapidAPI key for the Bhagavad Gita API:
+### 3. Configure environment variables
 
-```
+Copy `.env.example` to `.env` and add your RapidAPI key for the Bhagavad Gita API:
+
+```env
 VITE_GITA_API_KEY=your_rapidapi_key_here
 VITE_GITA_API_HOST=bhagavad-gita3.p.rapidapi.com
 ```
 
-Then:
+> **Security tip:** Keep `.env` out of version control (it is listed in `.gitignore`). If a key was ever committed publicly, rotate it on RapidAPI immediately.
+
+### 4. Run locally
 
 ```bash
-npm run dev      # start the dev server
-npm run build    # production build to dist/
-npm run preview  # preview the production build locally
-npm run lint     # run ESLint
+npm run dev      # Start local Vite dev server (http://localhost:5173)
+npm run build    # Create production build in dist/
+npm run preview  # Preview the production build locally
+npm run lint     # Run ESLint checks
 ```
 
-## Project structure
+---
 
+## Routes
+
+| Route | Component | Description |
+| --- | --- | --- |
+| `/` | `HomePage.jsx` | Hero, Shloka of the Day, Chapters preview, Popular Verses, Newsletter, FAQ |
+| `/chapters` | `GitaChapters.jsx` | All 18 chapters with search |
+| `/chapter/:chapterId` | `GitaChapterDetail.jsx` | Chapter summary, Go to Verse #, search, sort, verse list |
+| `/chapter/:chapterId/verse/:verseId` | `GetVerseDetail.jsx` | Sanskrit, transliteration, translation, commentary, audio, prev/next |
+| `/GitaAi` | `GitaAi.jsx` | GitaGPT chat workspace with Recent Chats & live verse lookup |
+| `/Quotes` | `Quotes.jsx` | Interactive Lord Krishna quotes carousel |
+| `/AboutGita` | `AboutGita.jsx` | Background and overview of the Gita |
+| `/Donate` | `Donate.jsx` | Donation info and UPI QR card |
+| `/app` | `MobileApp.jsx` | Web app features and Add to Home Screen guide |
+| `/acknowledgements` | `Acknowledgements.jsx` | Scholar, commentary, and open-source credits |
+| `/api` | `ApiDocs.jsx` | Interactive API documentation |
+| `/privacy` | `Privacy.jsx` | Privacy policy |
+| `/terms` | `Terms.jsx` | Terms of service |
+| `/contact` | `Contact.jsx` | Contact form and quick internal links |
+
+---
+
+## Project Structure
+
+```text
+myproject/
+├── public/
+│   └── images/                 # Hero, Krishna artwork, quotes banner & QR assets
+├── src/
+│   ├── api.js                  # RapidAPI client & language-safe selection helpers
+│   ├── App.jsx                 # Route definitions
+│   ├── AppContext.jsx          # Shared EN/HI language & Prakash/Nisha theme state
+│   ├── Layout.jsx              # Scroll-to-top, Navbar/ChapterNavbar, full-height chat shell & Footer
+│   ├── Navbar.jsx              # Sticky frosted site navbar with search, theme & EN/HI switcher
+│   ├── ChapterNavbar.jsx       # Sticky chapter/verse reading navbar
+│   ├── Footer.jsx              # Internal-only 4-column footer
+│   ├── index.css               # Design tokens (Prakash light / Nisha dark) & Bootstrap overrides
+│   ├── styles.css              # Shared layout, components & responsive rules
+│   ├── HomePage.jsx            # Home page
+│   ├── ChapterCard.jsx         # Shared chapter preview card
+│   ├── VerseCards.jsx          # Verse list item card
+│   ├── popularVerses.js        # Curated Popular Verses data
+│   ├── FAQSection.jsx          # Accordion FAQ section
+│   ├── GitaChapters.jsx        # All 18 chapters view
+│   ├── GitaChapterDetail.jsx   # Chapter detail & verse explorer
+│   ├── GetVerseDetail.jsx      # Verse detail & Hindi/English TTS narration
+│   ├── GitaAi.jsx              # GitaGPT chat interface with persistent Recent Chats
+│   ├── gitaWisdom.js           # Bilingual topic engine & chapter/verse reference parser
+│   ├── Quotes.jsx              # Quotes carousel
+│   ├── quotesData.js           # Curated quotes & citations
+│   ├── AboutGita.jsx           # About page
+│   ├── Donate.jsx              # Donate page
+│   ├── MobileApp.jsx           # App overview page
+│   ├── Acknowledgements.jsx    # Acknowledgements page
+│   ├── ApiDocs.jsx             # Interactive API explorer
+│   ├── Privacy.jsx             # Privacy policy page
+│   ├── Terms.jsx               # Terms of service page
+│   ├── Contact.jsx             # Contact form page
+│   └── main.jsx                # React entry point
+├── .env.example                # Environment variable template
+├── index.html                  # Google Fonts & Bootstrap CDN setup
+├── package.json                # Dependencies & scripts
+└── vite.config.js              # Vite configuration
 ```
-src/
-  api.js                  # all Bhagavad Gita API calls (chapters, verses, translations, commentary)
-  AppContext.jsx           # shared dark mode + language state (React Context)
-  App.jsx                  # routes
-  Layout.jsx                # picks Navbar vs ChapterNavbar, renders Outlet + Footer
-  Navbar.jsx                 # main site navbar (home, chapters, quotes, about, AI, donate, search, dark mode, language)
-  ChapterNavbar.jsx          # slimmer sticky navbar shown while reading a chapter/verse
-  Footer.jsx                  # site footer
-  styles.css                   # shared design system: containers, hero, chapter grid/cards, navbar
-  index.css                     # base theme + dark mode overrides
-  HomePage.jsx                   # "/"
-  GitaChapters.jsx                # "/chapters"
-  GitaChapterDetail.jsx            # "/chapter/:chapterId"
-  GetVerseDetail.jsx                # "/chapter/:chapterId/verse/:verseId"
-  ChapterCard.jsx                    # shared chapter card (used on home + chapters list)
-  VerseCards.jsx                      # verse list item
-  Quotes.jsx                           # "/Quotes"
-  quotesData.js                         # curated quote text + citations
-  GitaAi.jsx                             # "/GitaAi" chatbot UI
-  gitaWisdom.js                           # keyword -> verse matching for the chatbot
-  AboutGita.jsx / Donate.jsx               # static pages
-public/
-  images/                     # hero and content images used across pages
-```
 
-## Notes & limitations
+---
 
-- **GitaAI is not a real LLM.** It's a client-side keyword matcher that maps your message to a relevant, real Gita verse. Wiring in an actual language model would require a secret API key, which can't safely live in a public front-end bundle — that needs a small backend/proxy holding the key server-side.
-- **The RapidAPI key in `.env` is a client-side secret.** Anyone can read it out of the built JS bundle. Don't reuse a key you care about; use a free-tier key and keep `.env` out of version control (it's already gitignored here).
-- The newsletter signup and subscriber list are stored in `localStorage` only — there's no email backend behind them.
+## Local Storage Keys
 
-See `CHANGES.md` for a full list of bugs fixed and functionality/design changes made to the original scaffold.
+| Key | Purpose |
+| --- | --- |
+| `gita-language` | Selected language (`"english"` or `"hindi"`) |
+| `gita-theme` | Selected theme (`"light"` or `"dark"`) |
+| `gita-ai-recent-chats` | Saved GitaGPT conversation threads (up to 20) |
+| `gita-subscribers` | Local newsletter sign-up entries |
+| `gita-contact-messages` | Local contact form submissions |
 
+---
+
+## Notes & Limitations
+
+- **Client-side only:** Newsletter sign-ups, contact form submissions, and GitaGPT recent chats are stored in browser `localStorage` — there is no backend database or email server.
+- **GitaGPT engine:** Combines live RapidAPI lookups (for chapter/verse references) with a curated bilingual topic engine rather than calling a paid LLM from the browser, avoiding exposed secret keys.
+- **RapidAPI key exposure:** Because Vite bundles `VITE_*` variables into client code, use a free-tier/restricted key for public deployments.
+- **Hindi Audio:** Uses the browser's Web Speech API (`hi-IN`). Actual voice playback quality and availability depend on whether your browser/OS provides a Hindi TTS voice (e.g. Chrome/Edge online Hindi voices or the Windows Hindi speech pack).
+
+---
+
+## License
+
+This project is intended for educational and personal study purposes. You can license your repository under the [MIT License](LICENSE).
