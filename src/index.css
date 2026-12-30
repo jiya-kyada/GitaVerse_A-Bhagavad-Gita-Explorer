@@ -1,0 +1,276 @@
+/* =================================================================
+   Bhagavad Gita — Design Tokens & Theme Layer
+   Matched directly to bhagavadgita.com:
+   - Light mode ("Prakash"): warm ivory canvas (#FAF8F3), white cards,
+     deep warm charcoal text (#3D3929), terracotta accent (#C86442).
+   - Dark mode ("Nisha"): warm dark charcoal canvas & cards (#262624),
+     subtle hairline borders (#3E3E39), warm stone text (#C2BFB5),
+     coral-terracotta accent (#D86F4D).
+   ================================================================= */
+
+:root {
+  --gita-font-serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --gita-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Prakash (Light) tokens */
+  --gita-bg: #FAF8F3;
+  --gita-surface: #FFFFFF;
+  --gita-surface-elevated: #FFFFFF;
+  --gita-surface-muted: #EDE9DF;
+  --gita-surface-input: rgba(237, 233, 223, 0.55);
+  --gita-navbar-bg: rgba(250, 248, 243, 0.88);
+  --gita-quote-glass: rgba(250, 248, 243, 0.9);
+  --gita-hero-scrim: rgba(0, 0, 0, 0.28);
+  --gita-hero-tint: rgba(194, 65, 12, 0.12);
+
+  --gita-primary: #C86442;
+  --gita-primary-hover: #B55534;
+  --gita-primary-soft: rgba(200, 100, 66, 0.11);
+  --gita-primary-glow: rgba(251, 146, 60, 0.08);
+  --gita-primary-shadow: rgba(200, 100, 66, 0.25);
+
+  /* Aliases preserved for existing pages/inline styles */
+  --gita-orange: var(--gita-primary);
+  --gita-orange-light: #D86F4D;
+
+  --gita-text: #3D3929;
+  --gita-heading: #141413;
+  --gita-muted: #83827D;
+  --gita-border: #DAD9D4;
+  --gita-input-border: #B3B1A7;
+
+  --gita-shadow: 0 4px 16px rgba(20, 20, 19, 0.06);
+  --gita-shadow-hover: 0 12px 28px rgba(20, 20, 19, 0.1);
+  --gita-shadow-xl: 0 20px 42px rgba(20, 20, 19, 0.1);
+  --gita-radius: 8px;
+  --gita-radius-lg: 16px;
+  --gita-max-width: 1240px;
+
+  --gita-ok: #157347;
+  --gita-err: #B02A37;
+}
+
+body.dark-theme {
+  /* Nisha (Dark) tokens */
+  --gita-bg: #262624;
+  --gita-surface: #262624;
+  --gita-surface-elevated: #30302E;
+  --gita-surface-muted: #1B1B19;
+  --gita-surface-input: #262624;
+  --gita-navbar-bg: rgba(38, 38, 36, 0.88);
+  --gita-quote-glass: rgba(38, 38, 36, 0.88);
+  --gita-hero-scrim: rgba(0, 0, 0, 0.5);
+  --gita-hero-tint: rgba(124, 45, 18, 0.22);
+
+  --gita-primary: #D86F4D;
+  --gita-primary-hover: #E27F5E;
+  --gita-primary-soft: rgba(216, 111, 77, 0.16);
+  --gita-primary-glow: rgba(251, 146, 60, 0.06);
+  --gita-primary-shadow: rgba(216, 111, 77, 0.22);
+
+  --gita-orange: var(--gita-primary);
+  --gita-orange-light: #E58A6A;
+
+  --gita-text: #C2BFB5;
+  --gita-heading: #FAF8F3;
+  --gita-muted: #B7B5A9;
+  --gita-border: #3E3E39;
+  --gita-input-border: #52514A;
+
+  --gita-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --gita-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.42);
+  --gita-shadow-xl: 0 22px 48px rgba(0, 0, 0, 0.48);
+
+  --gita-ok: #4ADE80;
+  --gita-err: #F87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--gita-font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  background-color: var(--gita-bg);
+  color: var(--gita-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Override Bootstrap defaults that aren't token-aware */
+body.dark-theme {
+  background-color: var(--gita-bg);
+  color: var(--gita-text);
+}
+
+body.dark-theme .text-dark,
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme h5,
+body.dark-theme h6 {
+  color: var(--gita-heading) !important;
+}
+
+body.dark-theme .text-warning {
+  color: var(--gita-primary) !important;
+}
+
+body.dark-theme .text-muted,
+body.dark-theme .text-secondary {
+  color: var(--gita-muted) !important;
+}
+
+body.dark-theme .card-body,
+body.dark-theme .card2,
+body.dark-theme .card3,
+body.dark-theme .full-nav,
+body.dark-theme .dropdown-menu,
+body.dark-theme blockquote {
+  background-color: var(--gita-surface-elevated) !important;
+  color: var(--gita-text) !important;
+  border-color: var(--gita-border) !important;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select {
+  background-color: var(--gita-surface-input);
+  color: var(--gita-heading);
+  border-color: var(--gita-input-border);
+}
+
+body.dark-theme .form-control::placeholder,
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color: var(--gita-muted) !important;
+  opacity: 0.78;
+}
+
+body.dark-theme .form-control:focus,
+body.dark-theme .form-select:focus {
+  background-color: var(--gita-surface-elevated);
+  color: var(--gita-heading);
+  border-color: var(--gita-primary);
+  box-shadow: 0 0 0 0.2rem rgba(216, 111, 77, 0.22);
+}
+
+body.dark-theme .dropdown-item {
+  color: var(--gita-text) !important;
+  background-color: transparent !important;
+}
+
+body.dark-theme .dropdown-item:hover,
+body.dark-theme .dropdown-item:focus {
+  background-color: var(--gita-surface-muted) !important;
+  color: var(--gita-heading) !important;
+}
+
+body.dark-theme .navbar-toggler {
+  border-color: var(--gita-border) !important;
+}
+
+body.dark-theme .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+body.dark-theme .btn-outline-dark,
+body.dark-theme .btn-outline-secondary {
+  color: var(--gita-heading) !important;
+  border-color: var(--gita-input-border) !important;
+}
+
+body.dark-theme .btn-outline-dark:hover,
+body.dark-theme .btn-outline-secondary:hover {
+  background-color: var(--gita-surface-elevated) !important;
+  color: var(--gita-heading) !important;
+  border-color: var(--gita-primary) !important;
+}
+
+body.dark-theme hr {
+  border-color: var(--gita-border);
+  opacity: 1;
+}
+
+/* Primary/outline accent buttons aligned with terracotta */
+.btn-warning {
+  background-color: var(--gita-primary) !important;
+  border-color: var(--gita-primary) !important;
+  color: #FFFFFF !important;
+  font-family: var(--gita-font-sans);
+  font-weight: 500;
+}
+
+.btn-warning:hover,
+.btn-warning:focus {
+  background-color: var(--gita-primary-hover) !important;
+  border-color: var(--gita-primary-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-outline-warning {
+  color: var(--gita-primary) !important;
+  border-color: var(--gita-primary) !important;
+  background-color: transparent;
+  font-family: var(--gita-font-sans);
+  font-weight: 500;
+}
+
+.btn-outline-warning:hover,
+.btn-outline-warning:focus {
+  background-color: var(--gita-primary) !important;
+  border-color: var(--gita-primary) !important;
+  color: #FFFFFF !important;
+}
+
+.text-warning {
+  color: var(--gita-primary) !important;
+}
+
+/* Bootstrap dropdown theme */
+.dropdown-menu {
+  background-color: var(--gita-surface-elevated);
+  border-color: var(--gita-border);
+  box-shadow: var(--gita-shadow-hover);
+}
+
+.dropdown-item {
+  font-family: var(--gita-font-sans);
+  color: var(--gita-text);
+}
+
+.dropdown-item:hover {
+  background-color: var(--gita-surface-muted);
+  color: var(--gita-heading);
+}
+
+/* Language dropdown on the chapter-reading navbar */
+.gita-lang-menu {
+  background-color: var(--gita-surface-elevated);
+  border: 1px solid var(--gita-border);
+  color: var(--gita-text);
+}
+
+.gita-lang-menu__item {
+  color: var(--gita-text);
+  background-color: transparent;
+  font-family: var(--gita-font-sans);
+}
+
+.gita-lang-menu__item:hover {
+  background-color: var(--gita-surface-muted);
+  color: var(--gita-heading);
+}
+
+.gita-lang-menu__item.is-selected {
+  background-color: var(--gita-primary-soft);
+  font-weight: 600;
+  color: var(--gita-primary);
+}
