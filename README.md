@@ -1,4 +1,4 @@
-# GitaVerse: An Interactive ReactJS Platform for Reading the Bhagavad Gita Using REST API
+# GitaVerse: A ReactJS Web Application for Exploring the Bhagavad Gita Using REST API
 
 A responsive React web app inspired by [bhagavadgita.com](https://bhagavadgita.com/), built to read all **18 chapters and 700 verses** of the Bhagavad Gita in **English and Hindi** with Sanskrit text, transliteration, commentaries, voice narration, quotes, an interactive **GitaGPT** companion, and fully internal React pages for every link.
 
